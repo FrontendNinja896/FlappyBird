@@ -1,0 +1,257 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #gameMenu {
+            background: linear-gradient(to bottom, #4a6fa5, #2e4a76);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        #gameMenu h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            text-shadow: 3px 3px 0 #d35400;
+            letter-spacing: 1px;
+        }
+
+        #gameMenu h2 {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ecf0f1;
+            font-weight: 300;
+        }
+
+        .bird-icon {
+            font-size: 4rem;
+            color: #ffcc00;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .controls-info {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-size: 0.9rem;
+        }
+
+        .controls-info i {
+            color: #ffcc00;
+            margin-right: 8px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .menu-btn {
+            padding: 16px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        #playBtn {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        #playBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+        }
+
+        #exitBtn {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        #exitBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+        }
+
+        #gameCanvas {
+            display: block;
+            background-color: #70c5ce;
+            background-image: 
+                linear-gradient(to bottom, #70c5ce 0%, #8be2eb 100%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0) 100%);
+            width: 100%;
+            height: 600px;
+            border-radius: 15px;
+        }
+
+        .game-ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #scoreDisplay {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border-radius: 15px;
+            z-index: 20;
+        }
+
+        #gameOverScreen h2 {
+            font-size: 3rem;
+            color: #ffcc00;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 #d35400;
+        }
+
+        #finalScore {
+            font-size: 4rem;
+            font-weight: bold;
+            color: white;
+            margin: 20px 0;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        #restartBtn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        #restartBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        .instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 1rem;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 500px) {
+            #gameContainer {
+                max-width: 100%;
+            }
+            
+            #gameMenu h1 {
+                font-size: 2.2rem;
+            }
+            
+            .bird-icon {
+                font-size: 3rem;
+            }
+            
+            #gameCanvas {
+                height: 500px;
+            }
+            
+            #scoreDisplay {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-height: 700px) {
+            #gameCanvas {
+                height: 450px;
+            }
+            
+            #gameMenu {
+                padding: 25px 20px;
+            }
+        }

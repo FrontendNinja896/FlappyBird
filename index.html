@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Css/Style.css"/>
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Меню игры -->
+        <div id="gameMenu" class="fade-in">
+            <h1>FLAPPY BIRD</h1>
+            <h2>Классическая аркадная игра</h2>
+            
+            <div class="bird-icon">
+                <i class="fas fa-dove"></i>
+            </div>
+            
+            <div class="controls-info">
+                <p><i class="fas fa-mouse-pointer"></i> Кликни, чтобы лететь вверх</p>
+                <p><i class="fas fa-space-shuttle"></i> Или нажми ПРОБЕЛ</p>
+                <p><i class="fas fa-bolt"></i> Избегай труб и земли!</p>
+            </div>
+            
+            <div class="menu-buttons">
+                <button id="playBtn" class="menu-btn">
+                    <i class="fas fa-play"></i> ИГРАТЬ
+                </button>
+                <button id="exitBtn" class="menu-btn">
+                    <i class="fas fa-times"></i> ВЫЙТИ
+                </button>
+            </div>
+        </div>
+        
+        <!-- Холст для игры -->
+        <canvas id="gameCanvas" style="display:none;"></canvas>
+        
+        <!-- Игровой интерфейс -->
+        <div class="game-ui">
+            <div id="scoreDisplay">0</div>
+            
+            <div id="gameOverScreen">
+                <h2>ИГРА ОКОНЧЕНА</h2>
+                <p>Ваш результат:</p>
+                <div id="finalScore">0</div>
+                <button id="restartBtn">
+                    <i class="fas fa-redo"></i> Играть снова
+                </button>
+            </div>
+            
+            <div class="instructions" id="inGameInstructions" style="display:none;">
+                Кликни или нажми ПРОБЕЛ, чтобы лететь вверх
+            </div>
+        </div>
+    </div>
+
+    <script src="Js/Script.js"></script>
+</body>
+</html>
